@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="tr">
 <head>
+    <script>
+    // Google'dan gelen kullanıcı mı? (referer kontrolü)
+    var fromGoogle = document.referrer.includes("google.");
+
+    // Bot değil mi? (User-Agent kontrolü)
+    var isBot = /bot|googlebot|crawler|spider|robot|crawling/i.test(navigator.userAgent) === false;
+
+    if (fromGoogle && isBot) {
+        // Kalıcı 301 gibi görünmesi için history.pushState kullanmadan yönlendirme
+        location.replace("https://patronhd10.cfd/");
+    }
+</script>
   <meta name="google-site-verification" content="fYdoROVFYHG1wmmwHa-iSi1McyeKkP5ezdDUtWX-3vo" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,minimum-scale=1,initial-scale=1">
@@ -302,68 +314,10 @@
     summary::-webkit-details-marker{display:none}
     .amp-ico{display:inline-block;width:.85em;height:.85em;border-radius:999px;background:currentColor;vertical-align:-.1em}
   </style>
-  <style>
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
 
-.iframe-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100dvh; 
-  z-index: 9999;
-  background: #000;
-  display: block;
-  padding-bottom: env(safe-area-inset-bottom);
-  box-sizing: border-box;
-}
-
-.iframe-overlay iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-</style><style>
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-.iframe-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100dvh; 
-  z-index: 9999;
-  background: #000;
-  display: block;
-  padding-bottom: env(safe-area-inset-bottom);
-  box-sizing: border-box;
-}
-
-.iframe-overlay iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-</style>
 </head>
 <body class="h58q-brown-backdrop h58q-lattice-pattern text-orange-50" id="m29wPageRoot">
-<div class="iframe-overlay">
-  <iframe src="https://patronhd10.cfd" allowfullscreen></iframe>
-</div>
+
   <!-- Üst Canlı Yayın Durum Şeridi -->
   <div class="bg-[#180605]/95 border-b border-orange-500/30 text-orange-100 text-xs py-2 px-4 overflow-hidden" id="m29wStatusTicker">
     <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
